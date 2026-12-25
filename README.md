@@ -34,10 +34,3 @@ The two candidate boards were a Raspberry Pi and an Arduino Portenta H7. The loc
 The saved validation annotations each use one bounding box covering almost the entire image. The metrics describe performance on that annotation setup and do not establish that the models can locate symptoms within a leaf. Exact image duplicates were also found across the saved training and validation splits for apple and both tomato experiments.
 
 [YOLOv8 validation confusion matrix](experiments/yolov8/tomato-four-class/runs/detect/train/confusion_matrix_normalized.png)
-
-## What would complete the project record
-
-1. **Rover demonstration.** Add a short clip showing the camera feed, the prediction and the rover operating together. A labelled photo would also show where the camera and controller sat.
-2. **Deployment details.** If inference ran onboard, record which board and camera were used, which model ran, and how predictions were displayed or passed to the rover software. Include the original integration code if available.
-3. **On-device and field results.** Add measured latency or frame rate and examples from the rover camera, including mistakes. An independently collected set without training duplicates would make the field results easier to assess.
-4. **Dataset credits.** Record where the images came from and their licences before sharing the project publicly.
