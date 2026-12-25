@@ -1,0 +1,7 @@
+names:
+ ['Tomato___Bacterial_spot', 'Tomato___Early_blight','Tomato___healthy', 'Tomato___Late_blight']
+
+nc: 4
+
+train: D:\IIIT-B\Agritech Project\yolov8_new\train
+val: D:\IIIT-B\Agritech Project\yolov8_new\val

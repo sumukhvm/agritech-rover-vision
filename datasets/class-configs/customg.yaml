@@ -1,0 +1,7 @@
+names:
+ ['Grape___Black_rot', 'Grape___Esca_(Black_Measles)','Grape___healthy', 'Grape___Leaf_blight_(Isariopsis_Leaf_Spot)']
+
+nc: 4
+
+train: ../train_data3/images/train
+val: ../train_data3/images/val/

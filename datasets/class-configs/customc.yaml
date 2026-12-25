@@ -1,0 +1,7 @@
+names:
+ ['Corn___Cercospora_leaf_spot Gray_leaf_spot', 'Corn___Common_rust','Corn___healthy', 'Corn___Northern_Leaf_Blight']
+
+nc: 4
+
+train: ../train_data2/images/train
+val: ../train_data2/images/val/

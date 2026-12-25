@@ -1,0 +1,6 @@
+names:
+ ['Apple___Apple_scab', 'Apple___Black_rot','Apple___Cedar_apple_rust','Apple___healthy']
+nc: 4
+
+train: ../train_data1/images/train/
+val: ../train_data1/images/val/

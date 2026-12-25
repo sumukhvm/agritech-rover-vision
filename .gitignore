@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.pt
+*.tflite
+*.zip
+*.h
+*.cache
+archive/
+datasets/yolov5/
+**/train/images/
+**/val/images/
