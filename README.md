@@ -1,36 +1,41 @@
 # Agritech Rover Vision System
 
-The rover project aimed to recognise plant leaf conditions from a camera during autonomous operation. My contribution covered the vision system, including preparing labelled images, training YOLO models, exporting them to TensorFlow Lite and working on integration with the existing rover hardware.
+Camera-based crop health monitoring for an autonomous land rover. I developed the **vision system** for the existing rover hardware, from preparing leaf-image datasets and fine-tuning YOLO models to exporting them for onboard inference experiments.
 
-The models cover healthy and diseased leaves across apple, corn, grape and tomato. The tomato dataset also includes a spider-mite infestation class.
+## My contribution
 
-## Project files
+- Organised labelled images for **apple, corn, grape and tomato**, including healthy leaves and conditions such as rust, blight and spider-mite damage.
+- Fine-tuned four crop-specific **YOLOv5m** models and ran a separate four-class **YOLOv8m** tomato experiment.
+- Exported the crop models to **FP16 TensorFlow Lite**, packaged the tomato model as a C byte array, and prototyped camera input, image preprocessing and prediction display in Python.
+
+## Validation results
+
+The five logged runs used separate training and validation folders. The table reports the **final logged epoch** for each experiment.
+
+| Model | Crop | Classes | Epochs | mAP@0.5 | mAP@0.5–0.95 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [YOLOv5m](experiments/yolov5/apple/results.csv) | Apple | 4 | 100 | 99.50% | 89.55% |
+| [YOLOv5m](experiments/yolov5/corn/results.csv) | Corn | 4 | 100 | 99.09% | 89.02% |
+| [YOLOv5m](experiments/yolov5/grape/results.csv) | Grape | 4 | 100 | 99.50% | 91.66% |
+| [YOLOv5m](experiments/yolov5/tomato/results.csv) | Tomato | 10 | 50 | 99.49% | 98.29% |
+| [YOLOv8m](experiments/yolov8/tomato-four-class/runs/detect/train/results.csv) | Tomato | 4 | 5 | 99.31% | 99.27% |
+
+Each validation image uses a single bounding box that covers nearly the whole frame. The scores reflect **image-level condition recognition with a full-frame box**. Symptom localisation and field performance were outside this evaluation. A later audit found exact image matches across the saved training and validation splits for apple and both tomato experiments.
+
+<img src="experiments/yolov8/tomato-four-class/runs/detect/train/confusion_matrix_normalized.png" alt="Normalised confusion matrix for the four-class YOLOv8 tomato validation run" width="640">
+
+*Four-class tomato validation run covering bacterial spot, early blight, late blight and healthy leaves.*
+
+## Rover deployment
+
+I explored **Raspberry Pi** and **Arduino Portenta H7** as candidate onboard platforms. The tomato FP16 export is about 40 MiB, and the project includes a C header with the model bytes. The saved artifacts document export and host-side inference experiments. The final onboard target and inference speed are unverified.
+
+## Repository guide
 
 | Folder | Contents |
 | --- | --- |
-| [Dataset configuration](datasets) | YOLO class definitions and the batch annotation script |
-| [YOLOv5 experiments](experiments/yolov5) | Crop-specific training configurations, metric logs and plots |
-| [YOLOv8 tomato experiment](experiments/yolov8/tomato-four-class) | Four-class training configuration, validation plots and results |
-| [Inference prototypes](deployment/prototypes) | Python experiments for reading images, running inference and displaying predictions |
+| [Dataset configuration](datasets) | Crop class definitions and batch annotation script |
+| [Experiments](experiments) | Training configurations, validation logs and plots |
+| [Inference prototypes](deployment/prototypes) | Python experiments for input preprocessing and prediction display |
 
-The local project also contains labelled image datasets, trained YOLO weights, FP16 TensorFlow Lite exports, the tomato C header and the original archive.
-
-The saved scripts and configs reflect the original Windows and Colab environments. Some still point to their original paths.
-
-## Intended onboard deployment
-
-The two candidate boards were a Raspberry Pi and an Arduino Portenta H7. The local project files contain an FP16 TensorFlow Lite export and a C header for the tomato model. They do not establish which board was used for inference or record an on-device run. The tomato model file is about 40 MiB, so memory requirements and runtime compatibility are part of evaluating whether that export can run on the chosen board.
-
-## Recorded results
-
-| Model | Classes | Training epochs | Final validation mAP@0.5 | Final validation mAP@0.5–0.95 |
-| --- | ---: | ---: | ---: | ---: |
-| [YOLOv5m, apple](experiments/yolov5/apple/results.csv) | 4 | 100 | 99.50% | 89.55% |
-| [YOLOv5m, corn](experiments/yolov5/corn/results.csv) | 4 | 100 | 99.09% | 89.02% |
-| [YOLOv5m, grape](experiments/yolov5/grape/results.csv) | 4 | 100 | 99.50% | 91.66% |
-| [YOLOv5m, tomato](experiments/yolov5/tomato/results.csv) | 10 | 50 | 99.49% | 98.29% |
-| [YOLOv8m, tomato](experiments/yolov8/tomato-four-class/runs/detect/train/results.csv) | 4 | 5 | 99.31% | 99.27% |
-
-The saved validation annotations each use one bounding box covering almost the entire image. The metrics describe performance on that annotation setup and do not establish that the models can locate symptoms within a leaf. Exact image duplicates were also found across the saved training and validation splits for apple and both tomato experiments.
-
-[YOLOv8 validation confusion matrix](experiments/yolov8/tomato-four-class/runs/detect/train/confusion_matrix_normalized.png)
+The prototypes retain paths from the original development environment. Raw images, model binaries and the original archive are stored locally.
